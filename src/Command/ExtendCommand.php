@@ -34,7 +34,17 @@ final class ExtendCommand extends AbstractComposerCommand
     protected function execute(InputInterface $input, OutputInterface $output): int
     {
         $io = new SymfonyStyle($input, $output);
+        /**
+         * Argument can be mixed. Psalm Symfony plugin make magic. We are strict.
+         *
+         * @psalm-suppress RedundantCast
+         */
         $name = (string)$input->getArgument('name');
+        /**
+         * Argument can be mixed. Psalm Symfony plugin make magic. We are strict.
+         *
+         * @psalm-suppress RedundantCast
+         */
         $extension = (string)$input->getArgument('extension');
         try {
             /** @psalm-var mixed $version Makes psalm happy */
