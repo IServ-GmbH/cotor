@@ -64,7 +64,17 @@ GI;
         }
 
         $name = (string)$input->getArgument('name');
+        /**
+         * Argument can be mixed. Psalm Symfony plugin make magic. We are strict.
+         *
+         * @psalm-suppress RedundantCast
+         */
         $force = (bool)$input->getOption('force');
+        /**
+         * Argument can be mixed. Psalm Symfony plugin make magic. We are strict.
+         *
+         * @psalm-suppress RedundantCast
+         */
         $noLock = (bool)$input->getOption('no-lock');
 
         $composer = null;

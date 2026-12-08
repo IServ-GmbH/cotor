@@ -28,6 +28,11 @@ final class UpdateCommand extends AbstractComposerCommand
     protected function execute(InputInterface $input, OutputInterface $output): int
     {
         $io = new SymfonyStyle($input, $output);
+        /**
+         * Argument can be mixed. Psalm Symfony plugin make magic. We are strict.
+         *
+         * @psalm-suppress RedundantCast
+         */
         $name = (string)$input->getArgument('name');
 
         $toolsDir = $this->getToolsDir();
